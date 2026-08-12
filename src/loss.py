@@ -7,6 +7,6 @@ def one_hot_encoding(Y):
 
 def loss_function(Y,A2):
     One_hot_Y = one_hot_encoding(Y)
-    loss_function = -np.sum(One_hot_Y * np.log(A2 + 1e-8)) 
+    loss_function = -np.sum(One_hot_Y * np.log(A2 + 1e-8)) / Y.size 
     return loss_function
 

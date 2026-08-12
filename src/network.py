@@ -21,14 +21,15 @@ def forward_propagation(W1,B1,W2,B2,X):
     return Z1,A1,Z2,A2
 
 def backward_propagation(W1,B1,W2,B2,Z1,A1,Z2,A2,X,Y):
-    m = X.shape[1]
+    X_train , Y_train , X_dev , Y_dev , m , n = load_data()
+    m_train = X_train.shape[1]
     One_hot_Y = one_hot_encoding(Y)
     dZ2 = A2 - One_hot_Y
-    dW2 = (1/m) * dZ2@A1.T
-    dB2 = (1/m) * np.sum(dZ2,axis = 1,keepdims=True)
+    dW2 = (1/m_train) * dZ2@A1.T
+    dB2 = (1/m_train) * np.sum(dZ2,axis = 1,keepdims=True)
     dZ1 = W2.T@dZ2 * (Z1 > 0 ) 
-    dW1 = (1/m) * dZ1@X.T
-    dB1 = (1/m) * np.sum(dZ1,axis = 1,keepdims=True)
+    dW1 = (1/m_train) * dZ1@X.T
+    dB1 = (1/m_train) * np.sum(dZ1,axis = 1,keepdims=True)
     return dW1,dB1,dW2,dB2
 
 def update_parameters(W1,B1,W2,B2,dW1,dB1,dW2,dB2,learning_rate):
